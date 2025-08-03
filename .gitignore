@@ -1,0 +1,12 @@
+# Node modules (if you're using Tailwind via npm)
+node_modules/
+
+# Tailwind output CSS (commonly in ./dist or ./build)
+dist/
+build/
+
+
+
+# Ignore a specific file
+test.html
+indextest2.html
