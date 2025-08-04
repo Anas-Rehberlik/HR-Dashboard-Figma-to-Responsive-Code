@@ -13,7 +13,7 @@
     rel="stylesheet">
 </head>
 
-<body>
+<body class="relative min-h-screen bg-white">
 
 
   <!-- whole layout Wrapper -->
@@ -21,8 +21,14 @@
 
 
    <!-- left navigation panel  -->
-   <aside id="sidebar"  class="   bg-[#FAFAFA]   w-[90px] lg:w-[242px] h-screen  font-poppins font-medium flex flex-col space-y-6 p-4 lg:p-10 border-r transform -translate-x-full md:translate-x-0 
+   <aside id="sidebar"  class="  bg-[#FAFAFA]   w-[90px] lg:w-[242px] h-screen md:h-[900px]  font-poppins font-medium flex flex-col space-y-6 p-4 lg:p-10 border-r fixed md:static top-0 left-0 z-50 transform -translate-x-full md:translate-x-0
    transition-transform duration-300 ease-in-out ">
+
+
+ <!-- Close icon -->
+         <button id="close-sidebar" class = "p-2">
+          <img src="/images/ic_burgermenu.svg" alt="Menu" class="w-10 h-6" />
+        </button>
 
 
 
@@ -94,14 +100,21 @@
 
    </aside>
 
+
+
+     <!-- Overlay -->
+  <div id="overlay"
+  class="fixed inset-0 bg-black/30 z-40 hidden md:hidden transition-opacity duration-300 ease-in-out">
+</div>
   
 
 
    <!-- header search bar and right main content under one div -->
-<div class="flex-1 flex flex-col top-0 fixed md:static">
+<div class=" flex-1 flex flex-col top-0  md:static ">
+  <!-- md:ml-[242px] flex-1 flex flex-col min-h-screen -->
 
   <!-- header  bar -->
-  <header class=" border-b-2 flex items-center justify-between px-4 py-2">
+  <header class=" border-b-2 flex items-center justify-between px-4 py-2 z-10">
   
 
          <!-- Hamburger Button - shown only on small screens -->
@@ -146,9 +159,139 @@
   
 
   <!-- Main center below header  -->
-   <main>
-   <!-- <h1>i am center</h1> -->
-   </main>
+   <main class="" >
+    
+    <div class="max-w-screen-xl m-6 ">
+      <!-- Header -->
+      <h1 class="text-2xl font-semibold mb-6">Dashboard</h1>
+  
+      <!-- Main layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Left Column -->
+        <div class="lg:col-span-2 space-y-6">
+  
+          <!-- Top 3 Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-red-50 p-4 rounded-xl shadow">
+              <h2 class="text-sm text-gray-600">Available Position</h2>
+              <p class="text-2xl font-bold">24</p>
+              <p class="text-sm text-red-500">4 Urgently needed</p>
+            </div>
+            <div class="bg-blue-50 p-4 rounded-xl shadow">
+              <h2 class="text-sm text-gray-600">Job Open</h2>
+              <p class="text-2xl font-bold">10</p>
+              <p class="text-sm text-blue-500">4 Active hiring</p>
+            </div>
+            <div class="bg-pink-50 p-4 rounded-xl shadow">
+              <h2 class="text-sm text-gray-600">New Employees</h2>
+              <p class="text-2xl font-bold">24</p>
+              <p class="text-sm text-pink-500">4 Department</p>
+            </div>
+          </div>
+  
+          <!-- Middle 2 Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 ">
+            <div class="bg-white p-4 rounded-xl border shadow">
+              <div class="flex justify-between">
+                <h2 class="text-sm text-gray-600">Total Employees</h2>
+                <span class="text-xs text-red-500">+2%</span>
+              </div>
+              <p class="text-2xl font-bold mt-2">216</p>
+              <p class="text-sm text-gray-500">120 Men</p>
+              <p class="text-sm text-gray-500">96 Women</p>
+            </div>
+  
+            <div class="bg-white p-4 rounded-xl shadow">
+              <div class="flex justify-between">
+                <h2 class="text-sm text-gray-600">Talent Request</h2>
+                <span class="text-xs text-red-500">+5%</span>
+              </div>
+              <p class="text-2xl font-bold mt-2">16</p>
+              <p class="text-sm text-gray-500">6 Men, 10 Women</p>
+            </div>
+          </div>
+  
+          <!-- Announcement Card -->
+          <div class="bg-white p-4 rounded-xl shadow border">
+            <div class="flex justify-between items-center mb-4">
+              <h2 class="text-lg font-semibold">Announcement</h2>
+              <select class="text-sm border rounded p-1">
+                <option>Today, 13 Sep 2021</option>
+              </select>
+            </div>
+  
+            <div class="space-y-4">
+              <div class="border p-2 rounded-md">
+                <h3 class="font-medium">Outing schedule for every departement</h3>
+                <p class="text-sm text-gray-500">5 Minutes ago</p>
+              </div>
+              <div class="border p-2 rounded-md">
+                <h3 class="font-medium">Meeting HR Department</h3>
+                <p class="text-sm text-gray-500">Yesterday, 12:30 PM</p>
+              </div>
+              <div class="border p-2 rounded-md">
+                <h3 class="font-medium">IT Department need two more talents for UX/UI</h3>
+                <p class="text-sm text-gray-500">Yesterday, 09:15 AM</p>
+              </div>
+            </div>
+  
+            <div class="text-center mt-4">
+              <button class="text-sm text-pink-600 font-medium">See All Announcement</button>
+            </div>
+          </div>
+  
+        </div>
+  
+        <!-- Right Column -->
+        <div class="space-y-6">
+          <!-- Recently Activity -->
+          <div class="bg-indigo-900 text-white p-5 rounded-xl shadow">
+            <h2 class="text-lg font-semibold mb-2 ">Recently Activity</h2>
+            <p class="text-sm">10:49 AM, Fri 10 Sept 2021</p>
+            <p class="font-medium mt-2">You Posted a New Job</p>
+            <p class="text-sm mt-1">Kindly check the requirements and terms of work and make sure everything is right.</p>
+
+            
+            <p class="text-sm mt-2">Today you makes 12 Activity   <button class=" bg-pink-500 hover:bg-pink-600 text-white py-1 px-3 rounded text-sm">See All Activity</button></p>
+          
+          </div>
+  
+          <!-- Upcoming Schedule -->
+          <div class="bg-white p-5 rounded-xl shadow border">
+            <div class="flex justify-between items-center mb-4">
+              <h2 class="text-lg font-semibold">Upcoming Schedule</h2>
+              <select class="text-sm border rounded p-1">
+                <option>Today, 13 Sep 2021</option>
+              </select>
+            </div>
+  
+            <div class="text-sm text-gray-600 mb-2">Priority</div>
+            <div class="bg-gray-100 rounded-md border p-3 mb-2 ">
+              <p class="font-medium">Review candidate applications</p>
+              <p class="text-xs text-gray-500">Today - 11.30 AM</p>
+            </div>
+  
+            <div class="text-sm text-gray-600 mb-2 ">Other</div>
+            <div class="bg-gray-100  p-3 mb-2 rounded-md border ">
+              <p class="font-medium">Interview with candidates</p>
+              <p class="text-xs text-gray-500">Today - 10.30 AM</p>
+            </div>
+  
+            <div class="bg-gray-100 rounded-md border  p-3">
+              <p class="font-medium">Short meeting with product designer from IT Department</p>
+              <p class="text-xs text-gray-500">Today - 09.15 AM</p>
+            </div>
+  
+            <div class="text-center mt-4">
+              <button class="text-sm text-pink-600 font-medium rounded-md border ">Create a New Schedule</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+  
+  </main>
 
 
 
@@ -160,14 +303,49 @@
 
 
 
- <script>
-  const menuToggle = document.getElementById("menuToggle");
-  const sidebar = document.getElementById("sidebar");
 
-  menuToggle.addEventListener("click", () => {
+<!-- JS  -->
+ <script>
+  // const menuToggle = document.getElementById("menuToggle");
+  // const sidebar = document.getElementById("sidebar");
+
+  // menuToggle.addEventListener("click", () => {
     
-    sidebar.classList.toggle("-translate-x-full");
-  });
+  //   sidebar.classList.toggle("-translate-x-full");
+  // });
+  const menuToggle = document.getElementById("menuToggle");
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+const closeBtn = document.getElementById("close-sidebar");
+
+// Function to open sidebar
+function openSidebar() {
+  sidebar.classList.remove("-translate-x-full");
+  overlay.classList.remove("hidden");
+}
+
+// Function to close sidebar
+function closeSidebar() {
+  sidebar.classList.add("-translate-x-full");
+  overlay.classList.add("hidden");
+}
+
+// Toggle on menu button click
+menuToggle.addEventListener("click", () => {
+  if (sidebar.classList.contains("-translate-x-full")) {
+    openSidebar();
+  } else {
+    closeSidebar();
+  }
+});
+
+// Close when clicking on overlay
+overlay.addEventListener("click", closeSidebar);
+
+// Close when clicking close button inside sidebar
+closeBtn.addEventListener("click", closeSidebar);
+
+
 </script>
 
 
